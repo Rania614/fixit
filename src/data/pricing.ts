@@ -4,6 +4,7 @@ import type { PricingRow } from "@/types";
 export const pricingRows: PricingRow[] = [
   {
     id: "phones",
+    serviceSlug: "smartphones",
     device: "الهواتف الذكية (شاشة / بطارية)",
     icon: "smartphone",
     estimate: "تبدأ من 600 ج.م",
@@ -12,6 +13,7 @@ export const pricingRows: PricingRow[] = [
   },
   {
     id: "laptops",
+    serviceSlug: "laptops",
     device: "اللابتوب والكمبيوتر المكتبي",
     icon: "laptop",
     estimate: "تبدأ من 700 ج.م",
@@ -20,6 +22,7 @@ export const pricingRows: PricingRow[] = [
   },
   {
     id: "fridge-compressor",
+    serviceSlug: "refrigerators",
     device: "موتور الثلاجة (الضاغط الأصلي)",
     icon: "fridge",
     estimate: "حوالي 5,000 ج.م (شامل التركيب والفريون)",
@@ -28,6 +31,7 @@ export const pricingRows: PricingRow[] = [
   },
   {
     id: "washers",
+    serviceSlug: "washing-machines",
     device: "الغسالات الأوتوماتيك وفوق أوتوماتيك",
     icon: "washer",
     estimate: "حسب نوع العطل وقطع الغيار (كشف 300 ج.م)",

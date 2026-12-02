@@ -7,7 +7,8 @@ import { ctaLinks, site } from "@/data/site";
 import { formatEGP } from "@/lib/utils";
 import type { Service, ServiceDetail } from "@/types";
 import { Badge } from "@/components/ui/Badge";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, buttonClasses } from "@/components/ui/Button";
+import { AskBotLink } from "@/components/shared/AskBotLink";
 import { Icon } from "@/components/ui/Icon";
 
 /**
@@ -90,15 +91,13 @@ export function QuoteCard({ service, detail }: { service: Service; detail: Servi
         <ButtonLink href={requestHref} fullWidth size="lg" icon={<Wrench aria-hidden="true" className="size-4" />}>
           طلب تصليح هذه الخدمة الآن
         </ButtonLink>
-        <ButtonLink
-          href={`/ai-assistant?service=${service.slug}`}
-          variant="mint"
-          fullWidth
-          size="lg"
-          icon={<Bot aria-hidden="true" className="size-4" />}
+        <AskBotLink
+          question={`عندي مشكلة في ${service.shortTitle} (${device}) — محتاج تشخيص مبدئي`}
+          className={buttonClasses({ variant: "mint", size: "lg", fullWidth: true })}
         >
+          <Bot aria-hidden="true" className="size-4" />
           استشارة FixIt AI الفورية للعطل
-        </ButtonLink>
+        </AskBotLink>
         <p className="flex items-center justify-center gap-1.5 pt-1 text-xs text-muted">
           <Lock aria-hidden="true" className="size-3.5" />
           الدفع يتم بعد الاستلام والمعاينة بنجاح

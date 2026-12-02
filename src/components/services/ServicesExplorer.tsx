@@ -4,6 +4,7 @@ import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 import { ChevronDown, ListFilter, MapPin, Search, SearchX } from "lucide-react";
 import { districts } from "@/data/districts";
 import { serviceCategories, services } from "@/data/services";
+import { matchesQuery } from "@/lib/text";
 import { cn } from "@/lib/utils";
 import type { District, ServiceCategoryId } from "@/types";
 import { Button } from "@/components/ui/Button";
@@ -16,16 +17,6 @@ const sortLabels: Record<SortKey, string> = {
   "price-asc": "الأقل سعراً للفحص",
   "price-desc": "الأعلى سعراً للفحص",
 };
-
-/** Normalise Arabic text for forgiving search (أ/إ/آ → ا, ة → ه, ى → ي, strip tashkeel). */
-const normalize = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[ً-ْ]/g, "")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/ة/g, "ه")
-    .replace(/ى/g, "ي")
-    .trim();
 
 /**
  * Container for the catalog: owns filter state and derives the visible list.
@@ -48,13 +39,10 @@ export function ServicesExplorer({
   const deferredQuery = useDeferredValue(query);
 
   const visible = useMemo(() => {
-    const q = normalize(deferredQuery);
     const list = services.filter((s) => {
       if (category !== "all" && s.category !== category) return false;
       if (district !== "all" && !s.availableIn.includes(district)) return false;
-      if (!q) return true;
-      const haystack = normalize([s.title, s.chip, s.description, ...s.commonIssues].join(" "));
-      return q.split(/\s+/).every((word) => haystack.includes(word));
+      return matchesQuery([s.title, s.chip, s.description, ...s.commonIssues].join(" "), deferredQuery);
     });
     return list.sort((a, b) =>
       sort === "popular"

@@ -51,7 +51,7 @@ export function PricingTable() {
                   <td className="px-4 py-5 text-muted">{row.duration}</td>
                   <td className="px-4 py-5 font-medium text-teal-600 tabular-nums">{row.warranty}</td>
                   <td className="px-6 py-5 text-end">
-                    <ButtonLink href={`${ctaLinks.request}?device=${row.id}`} variant="subtle" size="sm">
+                    <ButtonLink href={`${ctaLinks.request}?service=${row.serviceSlug}`} variant="subtle" size="sm">
                       طلب فحص
                     </ButtonLink>
                   </td>
@@ -83,7 +83,7 @@ export function PricingTable() {
                   </div>
                 </dl>
                 <ButtonLink
-                  href={`${ctaLinks.request}?device=${row.id}`}
+                  href={`${ctaLinks.request}?service=${row.serviceSlug}`}
                   variant="subtle"
                   size="sm"
                   fullWidth

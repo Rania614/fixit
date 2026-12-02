@@ -80,6 +80,8 @@ export interface District {
 
 export interface PricingRow {
   id: string;
+  /** Service the "طلب فحص" button pre-selects in the request wizard. */
+  serviceSlug: string;
   device: string;
   icon: IconName;
   estimate: string;
@@ -233,19 +235,215 @@ export interface ServiceDetail {
   testimonial: Testimonial;
 }
 
-/* ---------- Order tracking (used in Phase 2 — typed now for data stability) ---------- */
+/* ==========================================================================
+   Phase 2
+   ========================================================================== */
 
-export type OrderStatus =
-  | "received"
-  | "technician-assigned"
-  | "inspection"
-  | "repairing"
-  | "quality-check"
-  | "delivered";
+/* ---------- Technicians ---------- */
 
-export interface TrackingState {
-  status: OrderStatus;
-  label: string;
+export interface Technician {
+  id: string;
+  name: string;
+  initials: string;
+  /** Short role line, e.g. "أخصائي تبريد وتكييف معتمد". */
+  title: string;
+  yearsExperience: number;
+  rating: number;
+  completedJobs: number;
+  /** Service slugs this technician covers. */
+  services: Service["slug"][];
+  districts: District["id"][];
+  availableNow: boolean;
+  verified: boolean;
+  photo: ImageSlotData;
+}
+
+/* ---------- Repair request wizard ---------- */
+
+export type ContactMethod = "whatsapp" | "call";
+export type VisitType = "home" | "workshop";
+export type Urgency = "normal" | "urgent";
+export type WizardStepId = 1 | 2 | 3 | 4 | 5;
+
+export interface WizardStep {
+  id: WizardStepId;
+  title: string;
+  subtitle: string;
+}
+
+/** Everything the customer enters across the 5 steps. */
+export interface RepairRequestData {
+  // Step 1 — customer
+  isGuest: boolean;
+  fullName: string;
+  phone: string;
+  altPhone: string;
+  contactMethod: ContactMethod;
+  // Step 2 — device
+  serviceSlug: Service["slug"] | "";
+  deviceType: string;
+  brandModel: string;
+  // Step 3 — diagnosis
+  symptoms: string[];
   description: string;
+  urgency: Urgency;
+  attachments: string[];
+  // Step 4 — location & schedule
+  district: District["id"];
+  address: string;
+  visitType: VisitType;
+  date: string;
+  timeSlot: string;
+  // Step 5 — review
+  acceptTerms: boolean;
+}
+
+export type RequestErrors = Partial<Record<keyof RepairRequestData, string>>;
+
+export interface TimeSlot {
+  id: string;
+  label: string;
+  range: string;
   icon: IconName;
+}
+
+/** Per-service pricing rule used to build the live estimate. */
+export interface EstimateRule {
+  /** Minimum expected labour (المصنعية). */
+  laborFrom: number;
+  /** Upper bound of the pre-inspection estimate. */
+  rangeTo: number;
+  warrantyDays: number;
+}
+
+export interface EstimateLine {
+  label: string;
+  value: string;
+  /** Struck-through original value (e.g. waived inspection fee). */
+  original?: string;
+  emphasis?: "teal" | "ink";
+}
+
+export interface Estimate {
+  deviceLabel: string;
+  lines: EstimateLine[];
+  min: number;
+  max: number;
+  warrantyDays: number;
+}
+
+/* ---------- Order tracking ---------- */
+
+export type DemoOrderState = "new" | "repairing" | "completed";
+export type TimelineStatus = "done" | "active" | "pending";
+
+export interface TimelineStep {
+  title: string;
+  time: string;
+  description: string;
+  status: TimelineStatus;
+}
+
+export interface CostLine {
+  label: string;
+  amount: number;
+}
+
+export interface TrackedOrder {
+  id: string;
+  phone: string;
+  state: DemoOrderState;
+  stageNumber: number;
+  stageLabel: string;
+  lastUpdate: string;
+  device: { name: string; issue: string; icon: IconName };
+  location: { area: string; address: string; districtId: District["id"] };
+  schedule: { value: string; note: string };
+  technician: Technician;
+  vehicle: { plate: string; model: string };
+  eta: string;
+  attachments: (ImageSlotData & { caption: string })[];
+  reportNumber: string;
+  timeline: TimelineStep[];
+  costs: CostLine[];
+}
+
+/* ---------- Contact ---------- */
+
+export interface ContactChannel {
+  label: string;
+  icon: IconName;
+  tone: "sky" | "mint" | "neutral";
+  lines: { text: string; href?: string; ltr?: boolean; emphasis?: boolean }[];
+  note?: string;
+}
+
+export interface WorkingHours {
+  days: string;
+  hours: string;
+}
+
+export interface VisualFeature {
+  title: string;
+  image: ImageSlotData;
+}
+
+export interface ContactFormData {
+  fullName: string;
+  email: string;
+  phone: string;
+  service: string;
+  district: District["id"];
+  subject: string;
+  message: string;
+}
+
+/* ==========================================================================
+   Phase 3
+   ========================================================================== */
+
+/* ---------- FAQ ---------- */
+
+export type FaqCategoryId = "general" | "pricing" | "warranty" | "technicians";
+
+export interface FaqCategory {
+  id: FaqCategoryId;
+  label: string;
+  icon: IconName;
+}
+
+export interface FaqItem {
+  /** Stable slug — also the DOM anchor (/faq#warranty-period). */
+  id: string;
+  category: FaqCategoryId;
+  icon: IconName;
+  question: string;
+  answer: string;
+  /** Optional numbered steps rendered under the answer. */
+  steps?: { title: string; text: string }[];
+  /** Extra search terms that don't appear in the copy. */
+  keywords?: string[];
+}
+
+export interface TrustMetric {
+  value: string;
+  label: string;
+}
+
+/* ---------- Auth ---------- */
+
+export type AuthRole = "customer" | "technician";
+export type AuthMode = "login" | "register";
+
+export interface AuthRoleContent {
+  tabLabel: string;
+  portalBadge: string;
+  panel: {
+    badge: string;
+    title: string;
+    description: string;
+    features: { title: string; description: string; icon: IconName }[];
+    review: { quote: string; name: string; location: string; initials: string; rating: number; photo: ImageSlotData };
+  };
+  submitLabel: { login: string; register: string };
 }

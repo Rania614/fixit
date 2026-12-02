@@ -7,3 +7,7 @@ export * from "./services";
 export * from "./serviceDetails";
 export * from "./orderTracking";
 export * from "./faqs";
+export * from "./technicians";
+export * from "./requestWizard";
+export * from "./contact";
+export * from "./auth";

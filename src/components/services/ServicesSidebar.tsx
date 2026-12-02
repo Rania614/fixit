@@ -1,9 +1,10 @@
-import Link from "next/link";
 import { Bot, ChevronLeft, Headset, Map as MapIcon, MapPin, MessageSquareText, Sparkles } from "lucide-react";
 import { districts } from "@/data/districts";
 import { quickDiagnoses } from "@/data/services";
 import { site } from "@/data/site";
-import { ButtonLink } from "@/components/ui/Button";
+import { ButtonLink, buttonClasses } from "@/components/ui/Button";
+import { AskBotLink } from "@/components/shared/AskBotLink";
+import { cn } from "@/lib/utils";
 import { AswanMap } from "@/components/shared/AswanMap";
 
 /** Navy "مش عارف المشكلة فين بالضبط؟" AI diagnosis card. */
@@ -34,27 +35,22 @@ export function AiDiagnosisCard() {
         <ul className="space-y-2">
           {quickDiagnoses.map((q) => (
             <li key={q}>
-              <Link
-                href={`/ai-assistant?q=${encodeURIComponent(q)}`}
+              <AskBotLink
+                question={q}
                 className="flex items-center justify-between gap-2 rounded-xl bg-white/10 px-3 py-2.5 text-sm transition-colors hover:bg-white/15"
               >
                 {q}
                 <ChevronLeft aria-hidden="true" className="size-4 shrink-0 opacity-70" />
-              </Link>
+              </AskBotLink>
             </li>
           ))}
         </ul>
       </div>
 
-      <ButtonLink
-        href="/ai-assistant"
-        variant="mint"
-        fullWidth
-        className="mt-5"
-        icon={<Bot aria-hidden="true" className="size-4" />}
-      >
+      <AskBotLink className={cn(buttonClasses({ variant: "mint", fullWidth: true }), "mt-5")}>
+        <Bot aria-hidden="true" className="size-4" />
         ابدأ الفحص بالذكاء الاصطناعي
-      </ButtonLink>
+      </AskBotLink>
     </section>
   );
 }

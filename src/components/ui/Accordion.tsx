@@ -1,13 +1,22 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
-import { useId, useState } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import type { Faq } from "@/types";
+
+export interface AccordionItem {
+  /** Stable key + DOM anchor (falls back to the question text). */
+  id?: string;
+  question: string;
+  /** Plain text is wrapped in a paragraph; any node is rendered as-is. */
+  answer: ReactNode;
+  /** Optional leading icon tile (FAQ page). */
+  icon?: ReactNode;
+}
 
 interface AccordionProps {
-  items: Faq[];
-  /** Index opened on first render (mockup shows the first item open). */
+  items: AccordionItem[];
+  /** Index opened on first render (mockups show the first item open). */
   defaultOpen?: number | null;
   /** Allow several panels open at once. */
   multiple?: boolean;
@@ -40,9 +49,10 @@ export function Accordion({ items, defaultOpen = 0, multiple = false, className 
         const panelId = `${baseId}-panel-${index}`;
         return (
           <div
-            key={item.question}
+            key={item.id ?? item.question}
+            id={item.id}
             className={cn(
-              "rounded-2xl border bg-surface transition-colors",
+              "scroll-mt-28 rounded-2xl border bg-surface transition-colors",
               isOpen ? "border-line-strong shadow-card" : "border-line",
             )}
           >
@@ -55,7 +65,14 @@ export function Accordion({ items, defaultOpen = 0, multiple = false, className 
                 onClick={() => toggle(index)}
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start font-semibold text-ink sm:px-6 sm:py-5"
               >
-                <span>{item.question}</span>
+                <span className="flex items-center gap-4">
+                  {item.icon && (
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-subtle text-navy-800 [&_svg]:size-5">
+                      {item.icon}
+                    </span>
+                  )}
+                  <span className={cn(item.icon && "sm:text-lg")}>{item.question}</span>
+                </span>
                 <ChevronDown
                   aria-hidden="true"
                   className={cn(
@@ -75,9 +92,9 @@ export function Accordion({ items, defaultOpen = 0, multiple = false, className 
               )}
             >
               <div className="overflow-hidden" inert={!isOpen}>
-                <p className="mx-5 border-t border-line pt-4 pb-5 text-sm leading-7 text-muted sm:mx-6">
-                  {item.answer}
-                </p>
+                <div className="mx-5 border-t border-line pt-4 pb-5 text-sm leading-7 text-muted sm:mx-6">
+                  {typeof item.answer === "string" ? <p>{item.answer}</p> : item.answer}
+                </div>
               </div>
             </div>
           </div>

@@ -3,6 +3,7 @@ import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingAiHelper } from "@/components/layout/FloatingAiHelper";
+import { BotpressWebchat } from "@/components/layout/BotpressWebchat";
 import "./globals.css";
 
 /**
@@ -42,6 +43,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </main>
         <Footer />
         <FloatingAiHelper />
+        {/* Botpress agent — enabled via NEXT_PUBLIC_BOTPRESS_* env vars */}
+        <BotpressWebchat />
       </body>
     </html>
   );

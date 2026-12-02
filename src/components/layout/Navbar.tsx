@@ -54,7 +54,7 @@ export function Navbar() {
   const toggleLocale = () => setLocale((l) => (l === "ar" ? "en" : "ar"));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-surface/90 backdrop-blur-md supports-[backdrop-filter]:bg-surface/80">
+    <header className="sticky top-0 z-40 print:hidden border-b border-line/80 bg-surface/90 backdrop-blur-md supports-[backdrop-filter]:bg-surface/80">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-3 focus:rounded-lg focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white"

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { MapPin, Phone } from "lucide-react";
 import { districts } from "@/data/districts";
 import { footerColumns, legalLinks, site } from "@/data/site";
 import { BrandMark } from "./BrandMark";
@@ -9,7 +9,7 @@ export function Footer() {
   const [quick, customers, technicians] = footerColumns;
 
   return (
-    <footer className="mt-auto border-t border-line bg-canvas-alt">
+    <footer className="mt-auto print:hidden border-t border-line bg-canvas-alt">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr] lg:gap-12">
         {/* Brand summary */}
         <div className="space-y-5">
@@ -18,6 +18,12 @@ export function Footer() {
           <p className="flex items-center gap-2 text-sm text-muted">
             <MapPin aria-hidden="true" className="size-4 shrink-0 text-teal-600" />
             {site.address}
+          </p>
+          <p className="flex items-center gap-2 text-sm text-muted">
+            <Phone aria-hidden="true" className="size-4 shrink-0 text-teal-600" />
+            <a href={`tel:${site.hotlineTel}`} dir="ltr" className="tabular-nums hover:text-ink">
+              {site.hotline} / {site.supportPhone}
+            </a>
           </p>
         </div>
 

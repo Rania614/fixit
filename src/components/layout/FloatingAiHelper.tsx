@@ -1,17 +1,23 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Bot, ChevronLeft, X } from "lucide-react";
 import { quickDiagnoses } from "@/data/services";
+import { routes } from "@/data/site";
+import { askBot, DEFAULT_TOGGLE_ID, onLauncherClick, registerLauncher } from "@/lib/botpress";
+import { BOTPRESS_ENABLED } from "./BotpressWebchat";
+import Link from "next/link";
 
 /**
  * Floating "مساعد FixIt الذكي" launcher (bottom-right, as in the mockups).
- * Phase 1: opens a small panel with quick-diagnosis shortcuts.
- * The real chat experience is Phase 2 (/ai-assistant).
+ * - Botpress loaded → the launcher opens the Botpress agent directly.
+ * - Botpress not configured → opens a small built-in panel with quick
+ *   questions and a link to the contact page.
  */
 export function FloatingAiHelper() {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
   const panelId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -29,7 +35,7 @@ export function FloatingAiHelper() {
 
   return (
     // Physical `right` on purpose: the mockups pin it bottom-right regardless of direction.
-    <div className="fixed right-4 bottom-4 z-50 flex flex-col gap-3 ltr:items-end rtl:items-start sm:right-6 sm:bottom-6">
+    <div className="fixed right-4 bottom-4 z-50 print:hidden flex flex-col gap-3 ltr:items-end rtl:items-start sm:right-6 sm:bottom-6">
       {open && (
         <div
           id={panelId}
@@ -57,7 +63,13 @@ export function FloatingAiHelper() {
             {quickDiagnoses.map((q) => (
               <li key={q}>
                 <Link
-                  href={`/ai-assistant?q=${encodeURIComponent(q)}`}
+                  href={routes.contact}
+                  onClick={(e) => {
+                    if (askBot(q, { onFallback: () => router.push(routes.contact) })) {
+                      e.preventDefault();
+                      setOpen(false);
+                    }
+                  }}
                   className="flex items-center justify-between gap-2 rounded-xl bg-subtle px-3 py-2.5 text-sm text-body transition-colors hover:bg-mint-100 hover:text-ink"
                 >
                   {q}
@@ -70,9 +82,21 @@ export function FloatingAiHelper() {
       )}
 
       <button
-        ref={triggerRef}
+        ref={(el) => {
+          triggerRef.current = el;
+          registerLauncher(el);
+        }}
+        // Botpress binds its Custom-element toggle to this id (real id is
+        // re-applied from the bot's init config if it differs).
+        id={BOTPRESS_ENABLED ? DEFAULT_TOGGLE_ID : undefined}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          // This button is Botpress' "Custom element" (toggleChatId), so Botpress
+          // toggles on its own; onLauncherClick only steps in if it doesn't.
+          // Built-in panel when the bot is unavailable or fails.
+          if (onLauncherClick(() => setOpen(true))) setOpen(false);
+          else setOpen((v) => !v);
+        }}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         aria-label="مساعد FixIt الذكي — تشخيص فوري للأعطال"

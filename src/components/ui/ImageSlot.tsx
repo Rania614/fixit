@@ -15,6 +15,8 @@ interface ImageSlotProps extends ImageSlotData {
   children?: ReactNode;
   /** Placeholder palette: light for cards, dark for hero banners. */
   variant?: "light" | "dark";
+  /** Replaces the default icon + slot-name placeholder (e.g. initials in small avatars). */
+  placeholder?: ReactNode;
 }
 
 /**
@@ -35,6 +37,7 @@ export function ImageSlot({
   className,
   children,
   variant = "light",
+  placeholder,
 }: ImageSlotProps) {
   return (
     <div data-slot={slot} className={cn("relative isolate overflow-hidden", aspect, className)}>
@@ -68,19 +71,21 @@ export function ImageSlot({
                 : "[background-image:linear-gradient(to_right,rgb(255_255_255/0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.05)_1px,transparent_1px)]",
             )}
           />
-          <span
-            aria-hidden="true"
-            className={cn(
-              "relative flex items-center gap-1.5 text-[11px] font-medium",
-              // Dark (banner) slots carry overlaid copy, so the label moves out of the way.
-              variant === "light"
-                ? "flex-col text-muted/70"
-                : "absolute end-4 top-4 hidden text-white/40 sm:flex [&_svg]:size-4",
-            )}
-          >
-            <ImageIcon className="size-7" strokeWidth={1.25} />
-            <span dir="ltr">{slot}</span>
-          </span>
+          {placeholder ?? (
+            <span
+              aria-hidden="true"
+              className={cn(
+                "relative flex items-center gap-1.5 text-[11px] font-medium",
+                // Dark (banner) slots carry overlaid copy, so the label moves out of the way.
+                variant === "light"
+                  ? "flex-col text-muted/70"
+                  : "absolute end-4 top-4 hidden text-white/40 sm:flex [&_svg]:size-4",
+              )}
+            >
+              <ImageIcon className="size-7" strokeWidth={1.25} />
+              <span dir="ltr">{slot}</span>
+            </span>
+          )}
         </div>
       )}
       {children}

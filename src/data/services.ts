@@ -1,0 +1,198 @@
+import type { Service, ServiceCategory } from "@/types";
+
+/** Category filter pills on /services. */
+export const serviceCategories: ServiceCategory[] = [
+  { id: "phones", label: "هواتف ذكية", icon: "smartphone" },
+  { id: "computers", label: "حواسيب ولابتوب", icon: "laptop" },
+  { id: "fridges", label: "ثلاجات وديب فريزر", icon: "fridge" },
+  { id: "washers", label: "غسالات أوتوماتيك", icon: "washer" },
+  { id: "ac", label: "تكييفات وشحن فريون", icon: "snowflake" },
+  { id: "tv", label: "تلفزيونات وشاشات LED", icon: "tv" },
+  { id: "electrical", label: "سباكة وكهرباء", icon: "zap" },
+  { id: "small-appliances", label: "أجهزة صغيرة", icon: "microwave" },
+];
+
+export const services: Service[] = [
+  {
+    slug: "smartphones",
+    category: "phones",
+    chip: "هواتف ذكية",
+    title: "صيانة الهواتف الذكية",
+    shortTitle: "الهواتف الذكية",
+    description:
+      "إصلاح شامل لجميع هواتف أندرويد وآيفون بأيدي فنيين محترفين مع توفير شاشات وبطاريات أصلية.",
+    icon: "smartphone",
+    badge: { label: "خلال ساعتين إلى يوم", icon: "clock", tone: "navy" },
+    commonIssues: ["تغيير شاشات", "تبديل بطارية", "سوكت الشحن", "سوفتوير وبرمجة"],
+    inspectionFrom: 150,
+    primaryCta: "طلب فني",
+    secondaryCta: "التفاصيل والأسعار",
+    popularity: 98,
+    availableIn: ["aswan-city", "kom-ombo", "edfu", "daraw", "nasr-nuba"],
+    image: { slot: "service-phones", alt: "فني يصلح لوحة هاتف ذكي تحت عدسة مكبرة في ورشة معتمدة" },
+  },
+  {
+    slug: "laptops",
+    category: "computers",
+    chip: "حواسيب ولابتوب",
+    title: "صيانة اللابتوب والكمبيوتر",
+    shortTitle: "اللابتوب والكمبيوتر",
+    description:
+      "معالجة مشاكل اللوحة الأم، تسريع الأجهزة، صيانة أنظمة التبريد وترقية الهاردوير والرامات.",
+    icon: "laptop",
+    badge: { label: "خلال 24 - 48 ساعة", icon: "clock", tone: "navy" },
+    commonIssues: ["شاشات وكيبورد", "تنظيف مراوح وحرارة", "ترقية SSD", "إصلاح مذربورد"],
+    inspectionFrom: 350,
+    primaryCta: "طلب فني",
+    secondaryCta: "التفاصيل والأسعار",
+    popularity: 85,
+    availableIn: ["aswan-city", "kom-ombo", "edfu"],
+    image: { slot: "service-laptops", alt: "فني يفحص اللوحة الأم للابتوب على طاولة صيانة" },
+  },
+  {
+    slug: "refrigerators",
+    category: "fridges",
+    chip: "تبريد وثلاجات",
+    title: "صيانة وإصلاح الثلاجات",
+    shortTitle: "الثلاجات والديب فريزر",
+    description:
+      "فحص منزلي مباشر لمعالجة ضعف التبريد، شحن الفريون الأصلي واستبدال الكمبروسر والأوتوماتيك.",
+    icon: "fridge",
+    badge: { label: "صيانة منزلية فورية", icon: "house", tone: "teal" },
+    commonIssues: ["شحن فريون ريجنال", "تغيير الموتور", "تسريب مياه", "تراكم الثلج"],
+    inspectionFrom: 400,
+    primaryCta: "طلب فني",
+    secondaryCta: "التفاصيل والأسعار",
+    popularity: 92,
+    availableIn: ["aswan-city", "kom-ombo", "edfu", "daraw", "nasr-nuba", "sahary"],
+    image: { slot: "service-fridges", alt: "فني يقيس ضغط الفريون لثلاجة منزلية مفتوحة" },
+  },
+  {
+    slug: "washing-machines",
+    category: "washers",
+    chip: "غسالات أوتوماتيك",
+    title: "صيانة الغسالات الأوتوماتيك",
+    shortTitle: "الغسالات",
+    description:
+      "حل مشكلات عدم العصر، صوت الحلة العالي، تسريب المياه وتلف كارتات التشغيل الإلكترونية.",
+    icon: "washer",
+    badge: { label: "قطع غيار معتمدة", icon: "circle-check", tone: "teal" },
+    commonIssues: ["رولمان بلي والحلة", "إصلاح الكارتات", "طلمبة الصرف", "كاوتش الباب"],
+    inspectionFrom: 350,
+    primaryCta: "طلب فني",
+    secondaryCta: "التفاصيل والأسعار",
+    popularity: 80,
+    availableIn: ["aswan-city", "kom-ombo", "daraw"],
+    image: { slot: "service-washers", alt: "فني يفحص حلة غسالة أوتوماتيك من الأمام" },
+  },
+  {
+    slug: "air-conditioners",
+    category: "ac",
+    chip: "طوارئ صيف أسوان",
+    chipHighlight: true,
+    title: "صيانة وشحن التكييفات",
+    shortTitle: "التكييفات",
+    description:
+      "خدمة أساسية لمواجهة حرارة الصيف الأسواني: غسيل عميق، كشف تسريب الفريون، وإصلاح الكباس.",
+    icon: "snowflake",
+    badge: { label: "استجابة عاجلة 30 د", icon: "zap", tone: "navy" },
+    commonIssues: ["شحن فريون R410/R22", "تنظيف الفلاتر والمروحة", "تسريب مياه داخلي", "تغيير الكابستور"],
+    inspectionFrom: 450,
+    primaryCta: "طلب فني عاجل",
+    secondaryCta: "باقات التنظيف",
+    popularity: 100,
+    availableIn: ["aswan-city", "kom-ombo", "edfu", "daraw", "nasr-nuba", "sahary"],
+    image: { slot: "service-ac", alt: "فني يغسل الوحدة الخارجية لتكييف على سطح منزل في أسوان" },
+  },
+  {
+    slug: "smart-tv",
+    category: "tv",
+    chip: "شاشات وتلفزيونات",
+    title: "صيانة الشاشات الذكية (LED/Smart)",
+    shortTitle: "الشاشات والتلفزيونات",
+    description:
+      "حل مشكلات الليدات (صوت بدون صورة)، تلف كروت الباور والمين بورد لجميع الماركات العالمية.",
+    icon: "tv",
+    badge: { label: "خدمة استلام وتوصيل", icon: "truck", tone: "navy" },
+    commonIssues: ["تغيير مساطر ليد", "كارتة الباور", "مشاكل المخارج HDMI", "سوفتوير الشاشات"],
+    inspectionFrom: 300,
+    primaryCta: "طلب فني",
+    secondaryCta: "التفاصيل والأسعار",
+    popularity: 74,
+    availableIn: ["aswan-city", "kom-ombo", "edfu", "nasr-nuba"],
+    image: { slot: "service-tv", alt: "فني يستبدل مساطر الإضاءة الخلفية لشاشة LED" },
+  },
+  {
+    slug: "electrical-plumbing",
+    category: "electrical",
+    chip: "سباكة وكهرباء",
+    title: "الصيانة الكهربائية والسباكة المنزلية",
+    shortTitle: "الكهرباء والسباكة",
+    description:
+      "معالجة فورية للالتماسات الكهربائية، إصلاح لوحات التوزيع، سخانات المياه، ومحابس ومضخات السباكة.",
+    icon: "zap",
+    badge: { label: "طوارئ 24/7", icon: "zap", tone: "teal" },
+    commonIssues: ["الماس الكهربائي", "سخانات المياه", "مواتير رفع المياه", "كشف تسريب السباكة"],
+    inspectionFrom: 200,
+    primaryCta: "طلب فني",
+    secondaryCta: "التفاصيل والأسعار",
+    popularity: 88,
+    availableIn: ["aswan-city", "kom-ombo", "edfu", "daraw", "nasr-nuba", "sahary"],
+    image: { slot: "service-electrical", alt: "فني كهرباء يقيس الجهد في لوحة توزيع منزلية" },
+  },
+  {
+    slug: "small-appliances",
+    category: "small-appliances",
+    chip: "أجهزة صغيرة",
+    title: "صيانة الأجهزة المنزلية الصغيرة",
+    shortTitle: "الأجهزة الصغيرة",
+    description:
+      "إصلاح أفران المايكروويف، المكانس الكهربائية، القلايات الهوائية، محضرات الطعام والمكاوي البخارية.",
+    icon: "microwave",
+    badge: { label: "تسليم في الورشة أو بالمنزل", icon: "package", tone: "navy" },
+    commonIssues: ["ماجنترون المايكروويف", "موتور المكنسة", "عناصر التسخين (هيتر)", "كابلات وتوصيلات"],
+    inspectionFrom: 180,
+    primaryCta: "طلب فني",
+    secondaryCta: "التفاصيل والأسعار",
+    popularity: 65,
+    availableIn: ["aswan-city", "kom-ombo", "edfu", "daraw"],
+    image: { slot: "service-small-appliances", alt: "فني يصلح فرن مايكروويف داخل ورشة صيانة" },
+  },
+];
+
+export const getService = (slug: string) => services.find((s) => s.slug === slug);
+
+/** Quick AI-diagnosis prompts shown in the services sidebar. */
+export const quickDiagnoses = [
+  "الغسالة تهتز بشدة وتصدر صوتاً",
+  "التكييف ينفث هواء دافئاً",
+  "الشاشة تومض والشعار يختفي",
+];
+
+/** "كيف تضمن منصة FixIt جودة الخدمة وأمان الأسعار؟" — 4 steps on /services. */
+export const qualityJourney = [
+  {
+    number: "1",
+    title: "تحديد العطل والطلب",
+    description: "اختر جهازك أو ارفع صورة العطل عبر المنصة لترشح لك أنسب الفنيين المتوفرين بقربك.",
+    tone: "sky" as const,
+  },
+  {
+    number: "2",
+    title: "معاينة استرشادية واضحة",
+    description: "يصلك الفني المعتمد ويفحص الجهاز ميدانياً، ويقدم تسعيراً كتابياً قبل البدء بأي فك أو تركيب.",
+    tone: "sky" as const,
+  },
+  {
+    number: "3",
+    title: "قطع غيار أصلية وموثقة",
+    description: "تركيب قطع غيار جديدة وموثوقة مع تسليم القطع القديمة المستبدلة للعميل حفاظاً على الأمانة.",
+    tone: "mint" as const,
+  },
+  {
+    number: "4",
+    title: "شهادة ضمان ومتابعة",
+    description: "تستلم فاتورة إلكترونية مع ضمان ذهبي من المنصة مدته 30 يوماً على نفس العطل وقطع الغيار.",
+    tone: "mint" as const,
+  },
+];
